@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks — Assignment 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #F4F1EB;
+  --bg2:      #EDE9E0;
+  --white:    #FFFFFF;
+  --blue:     #0047E1;
+  --coral:    #FF3E1D;
+  --green:    #00A878;
+  --purple:   #6C2BD9;
+  --amber:    #F59E0B;
+  --teal:     #0891B2;
+  --ink:      #1A1A2E;
+  --ink2:     #3D3D5C;
+  --muted:    #8885A0;
+  --border:   rgba(26,26,46,0.10);
+  --shadow:   0 4px 24px rgba(26,26,46,0.08);
+  --shadow2:  0 2px 8px rgba(26,26,46,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 400;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.header-stripe {
+  display: flex;
+  height: 8px;
+}
+.stripe-s { flex:1; }
+.s1{background:var(--blue);} .s2{background:var(--coral);} .s3{background:var(--green);} .s4{background:var(--purple);} .s5{background:var(--amber);}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 20px;
+  padding: 48px 56px 44px;
+}
+.header-left {}
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 14px;
+}
+h1 span { color: var(--coral); }
+.header-sub {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  font-weight: 300;
+  max-width: 460px;
+}
+.header-badge {
+  background: var(--coral);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 999px;
+  white-space: nowrap;
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* ── TOC STRIP ── */
+.toc-bar {
+  background: var(--white);
+  border-bottom: 2px solid var(--bg2);
+  padding: 14px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.toc-chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  color: var(--ink2);
+  text-decoration: none;
+  transition: all 0.2s;
+  background: var(--bg);
+}
+.toc-chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* ── MAIN ── */
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── QUESTION CARD ── */
+.q-card {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 36px;
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  border: 1.5px solid var(--border);
+}
+.q-card:hover { box-shadow: 0 8px 40px rgba(26,26,46,0.12); transform: translateY(-2px); }
+
+.q-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 28px 20px;
+}
+.q-accent {
+  width: 5px;
+  border-radius: 99px;
+  align-self: stretch;
+  flex-shrink: 0;
+  min-height: 28px;
+}
+.q-card:nth-child(5n+1) .q-accent { background: var(--blue); }
+.q-card:nth-child(5n+2) .q-accent { background: var(--coral); }
+.q-card:nth-child(5n+3) .q-accent { background: var(--green); }
+.q-card:nth-child(5n+4) .q-accent { background: var(--purple); }
+.q-card:nth-child(5n+5) .q-accent { background: var(--amber); }
+
+.q-meta { flex: 1; }
+.q-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.q-card:nth-child(5n+1) .q-num { color: var(--blue); }
+.q-card:nth-child(5n+2) .q-num { color: var(--coral); }
+.q-card:nth-child(5n+3) .q-num { color: var(--green); }
+.q-card:nth-child(5n+4) .q-num { color: var(--purple); }
+.q-card:nth-child(5n+5) .q-num { color: var(--amber); }
+
+.q-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.q-body {
+  padding: 4px 28px 28px 49px;
+}
+
+/* ── TYPOGRAPHY ── */
+h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 20px 0 8px;
+  color: var(--ink2);
+}
+p { margin-bottom: 10px; font-size: 0.95rem; color: var(--ink2); }
+
+strong { color: var(--ink); font-weight: 700; }
+em { color: var(--blue); font-style: normal; font-weight: 700; }
+
+ul, ol { padding-left: 0; list-style: none; margin-bottom: 12px; }
+ul li, ol li {
+  position: relative;
+  padding: 4px 0 4px 20px;
+  font-size: 0.93rem;
+  color: var(--ink2);
+}
+ul li::before {
+  content: '◆';
+  position: absolute; left: 0; top: 6px;
+  font-size: 0.45rem;
+  color: var(--blue);
+}
+.q-card:nth-child(5n+2) ul li::before { color: var(--coral); }
+.q-card:nth-child(5n+3) ul li::before { color: var(--green); }
+.q-card:nth-child(5n+4) ul li::before { color: var(--purple); }
+.q-card:nth-child(5n+5) ul li::before { color: var(--amber); }
+
+ol { counter-reset: item; }
+ol li { counter-increment: item; }
+ol li::before {
+  content: counter(item);
+  position: absolute; left: 0; top: 5px;
+  background: var(--blue);
+  color: #fff;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 500;
+}
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; border: 1.5px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+thead { background: var(--ink); }
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  color: #fff;
+  text-transform: uppercase;
+}
+td {
+  padding: 10px 16px;
+  border-bottom: 1.5px solid var(--bg2);
+  color: var(--ink2);
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: rgba(244,241,235,0.5); }
+tr:hover td { background: rgba(0,71,225,0.04); }
+
+/* ── CODE ── */
+.code-block {
+  background: var(--ink);
+  color: #A8E6CF;
+  border-radius: 12px;
+  padding: 18px 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  margin: 14px 0;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.8;
+}
+.code-block .hl  { color: #FFD93D; }
+.code-block .op  { color: #FF6B9D; }
+.code-block .cmt { color: #6C7A89; font-style: italic; }
+.code-block .acc { color: #4ECDC4; }
+
+/* ── INFO BOXES ── */
+.info-box {
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 0.9rem;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.info-box .icon { flex-shrink: 0; font-size: 1rem; margin-top: 1px; }
+.info-box.blue   { background: rgba(0,71,225,0.07); border-left: 4px solid var(--blue); }
+.info-box.coral  { background: rgba(255,62,29,0.07); border-left: 4px solid var(--coral); }
+.info-box.green  { background: rgba(0,168,120,0.07); border-left: 4px solid var(--green); }
+.info-box.amber  { background: rgba(245,158,11,0.09); border-left: 4px solid var(--amber); }
+.info-box.purple { background: rgba(108,43,217,0.07); border-left: 4px solid var(--purple); }
+
+/* ── TWO-COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+@media(max-width:620px){ .two-col { grid-template-columns: 1fr; } }
+.col-box {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.col-box h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.col-box.adv h4 { color: var(--green); }
+.col-box.dis h4 { color: var(--coral); }
+.col-box.blue h4 { color: var(--blue); }
+.col-box.purple h4 { color: var(--purple); }
+
+/* ── GRID 3 ── */
+.three-col { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 14px 0; }
+@media(max-width:640px){ .three-col { grid-template-columns: 1fr; } }
+.stat-box {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-val { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; }
+.stat-lab { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 44px 0 28px;
+}
+.section-divider .sd-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.section-divider .sd-line { flex: 1; height: 1.5px; background: var(--border); }
+.section-divider .sd-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--coral);
+  flex-shrink: 0;
+}
+
+/* ── ROUTING TABLE ── */
+.routing-table td:first-child { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--blue); }
+
+/* ── NETWORK DIAGRAM ── */
+.net-diagram {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 14px 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink);
+  text-align: center;
+  line-height: 2.2;
+}
+.node {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.85rem;
+  font-family: 'Syne', sans-serif;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+.edge { color: var(--coral); font-weight: 500; }
+
+/* ── RESULT HIGHLIGHT ── */
+.result-banner {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin: 14px 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.result-banner .rb-icon { font-size: 1.3rem; }
+.result-banner strong { color: var(--amber); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  padding: 28px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+}
+footer span { color: var(--coral); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(18px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.q-card { animation: fadeUp 0.45s ease both; }
+.q-card:nth-child(1){animation-delay:.05s} .q-card:nth-child(2){animation-delay:.08s}
+.q-card:nth-child(3){animation-delay:.11s} .q-card:nth-child(4){animation-delay:.14s}
+.q-card:nth-child(5){animation-delay:.17s}
+
+@media(max-width:768px){
+  .header-inner { grid-template-columns:1fr; padding: 36px 24px 32px; }
+  .toc-bar { padding: 12px 24px; }
+  .q-body { padding: 4px 18px 20px 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-stripe">
+    <div class="stripe-s s1"></div><div class="stripe-s s2"></div>
+    <div class="stripe-s s3"></div><div class="stripe-s s4"></div><div class="stripe-s s5"></div>
+  </div>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="eyebrow">Subject · Computer Networks</div>
+      <h1>ASSIGNMENT <span>II</span></h1>
+      <p class="header-sub">LAN · Wireless · Routing Algorithms · IP Protocols · Transport Layer · Network Security</p>
+    </div>
+    <div class="header-badge">17 Questions · Full Solutions</div>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc-bar">
+  <a class="toc-chip" href="#q1">Q1 LAN</a>
+  <a class="toc-chip" href="#q2">Q2 Ethernet</a>
+  <a class="toc-chip" href="#q3">Q3 WLAN</a>
+  <a class="toc-chip" href="#q4">Q4 BT/Zigbee</a>
+  <a class="toc-chip" href="#q5">Q5 Pkt Switch</a>
+  <a class="toc-chip" href="#q6">Q6 Routing</a>
+  <a class="toc-chip" href="#q7">Q7 Congestion</a>
+  <a class="toc-chip" href="#q8">Q8 IP Protocols</a>
+  <a class="toc-chip" href="#q9">Q9 Transport</a>
+  <a class="toc-chip" href="#q10">Q10 TCP/UDP</a>
+  <a class="toc-chip" href="#q11">Q11 DNS</a>
+  <a class="toc-chip" href="#q12">Q12 HTTP/WWW</a>
+  <a class="toc-chip" href="#q13">Q13 Firewall</a>
+  <a class="toc-chip" href="#q14">Q14 Subnetting</a>
+  <a class="toc-chip" href="#q15">Q15 Efficiency</a>
+  <a class="toc-chip" href="#q16">Q16 Dijkstra</a>
+  <a class="toc-chip" href="#q17">Q17 DV Routing</a>
+</nav>
+
+<main>
+
+<!-- Q1 -->
+<div class="q-card" id="q1">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 01</div>
+      <div class="q-title">Define a Local Area Network and explain its key characteristics and applications.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A <strong>Local Area Network (LAN)</strong> is a computer network that interconnects devices within a limited geographic area — such as a home, office, school, or building — enabling high-speed data sharing and resource access.</p>
+
+    <h3>Key Characteristics</h3>
+    <div class="three-col">
+      <div class="stat-box"><div class="stat-val" style="color:var(--blue)">≤1 km</div><div class="stat-lab">Coverage Range</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--coral)">1–100 Gbps</div><div class="stat-lab">Data Speed</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--green)">Low</div><div class="stat-lab">Error Rate</div></div>
+    </div>
+    <ul>
+      <li><strong>Limited Geographical Area</strong> – Spans a single building or campus (up to ~1 km).</li>
+      <li><strong>High Speed</strong> – Typically 100 Mbps to 10 Gbps (Ethernet); very low latency.</li>
+      <li><strong>Private Ownership</strong> – Owned, managed and maintained by a single organisation.</li>
+      <li><strong>Low Error Rate</strong> – Short distances result in minimal signal degradation.</li>
+      <li><strong>Broadcast Capability</strong> – All devices on the same segment can broadcast to each other.</li>
+      <li><strong>Shared Resources</strong> – Printers, scanners, storage and internet connections shared easily.</li>
+    </ul>
+
+    <h3>Applications</h3>
+    <ul>
+      <li>Office networks — file and printer sharing among employees</li>
+      <li>Educational institutions — computer labs, e-learning platforms</li>
+      <li>Hospitals — sharing patient records between departments</li>
+      <li>Home networks — connecting PCs, smart TVs, IoT devices</li>
+      <li>Gaming arenas — low-latency multiplayer gaming</li>
+      <li>Factory automation — connecting sensors and controllers (Industrial LAN)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="q-card" id="q2">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 02</div>
+      <div class="q-title">Compare Ethernet, Fast Ethernet, and Gigabit Ethernet in terms of speed, performance, and usage.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Ethernet (802.3)</th><th>Fast Ethernet (802.3u)</th><th>Gigabit Ethernet (802.3z/ab)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Speed</strong></td><td>10 Mbps</td><td>100 Mbps</td><td>1000 Mbps (1 Gbps)</td></tr>
+          <tr><td><strong>Standard</strong></td><td>IEEE 802.3</td><td>IEEE 802.3u</td><td>IEEE 802.3z (fiber), 802.3ab (copper)</td></tr>
+          <tr><td><strong>Medium</strong></td><td>Coaxial / UTP / Fiber</td><td>Cat5 UTP / Fiber</td><td>Cat5e/6 UTP / Single-mode fiber</td></tr>
+          <tr><td><strong>Max Distance</strong></td><td>500 m (coax), 100 m (UTP)</td><td>100 m (UTP), 2 km (fiber)</td><td>100 m (copper), 70 km (fiber)</td></tr>
+          <tr><td><strong>Encoding</strong></td><td>Manchester</td><td>4B/5B + MLT-3</td><td>8B/10B (fiber), PAM-5 (copper)</td></tr>
+          <tr><td><strong>Half/Full Duplex</strong></td><td>Both</td><td>Both</td><td>Full duplex primarily</td></tr>
+          <tr><td><strong>Typical Use</strong></td><td>Legacy office, small LAN</td><td>Desktops, small offices</td><td>Servers, backbone, enterprise LAN</td></tr>
+          <tr><td><strong>Cost</strong></td><td>Lowest</td><td>Low</td><td>Moderate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box blue"><span class="icon">💡</span><div>All three use <strong>CSMA/CD</strong> for half-duplex mode and the same frame format. Modern networks predominantly deploy Gigabit or 10 Gigabit Ethernet (10GbE / 802.3ae).</div></div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="q-card" id="q3">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 03</div>
+      <div class="q-title">Explain the working and advantages of Wireless LAN, and discuss how it differs from wired LAN.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A <strong>Wireless LAN (WLAN)</strong> uses radio frequencies (typically 2.4 GHz or 5 GHz) to connect devices without physical cables. Defined by <em>IEEE 802.11</em> (Wi-Fi) standards, it uses an Access Point (AP) as the central hub.</p>
+    <h3>Working of WLAN</h3>
+    <ol>
+      <li>Client devices discover SSIDs broadcast by the Access Point (AP).</li>
+      <li>Device authenticates (WPA2/WPA3) and associates with the AP.</li>
+      <li>Data transmitted using <strong>CSMA/CA</strong> (collision avoidance) over shared radio medium.</li>
+      <li>AP forwards frames to the wired backbone (Distribution System) or internet.</li>
+    </ol>
+    <h3>Advantages of WLAN</h3>
+    <ul>
+      <li>Mobility — users move freely within the coverage area</li>
+      <li>No cabling cost — easy and fast deployment</li>
+      <li>Scalability — add devices without physical infrastructure changes</li>
+      <li>Supports IoT, smartphones, tablets naturally</li>
+    </ul>
+    <h3>WLAN vs Wired LAN</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parameter</th><th>Wired LAN</th><th>Wireless LAN</th></tr></thead>
+        <tbody>
+          <tr><td>Medium</td><td>Twisted pair, Fiber</td><td>Radio waves (2.4 / 5 / 6 GHz)</td></tr>
+          <tr><td>Speed</td><td>Up to 100 Gbps</td><td>Up to ~9.6 Gbps (Wi-Fi 6)</td></tr>
+          <tr><td>Security</td><td>High (physically isolated)</td><td>Lower (broadcast medium); needs WPA3</td></tr>
+          <tr><td>Mobility</td><td>None</td><td>Full mobility within coverage</td></tr>
+          <tr><td>Installation</td><td>Complex cabling required</td><td>Easy, cable-free</td></tr>
+          <tr><td>Interference</td><td>Minimal</td><td>Subject to RF interference</td></tr>
+          <tr><td>Cost</td><td>Higher initial (cabling)</td><td>Lower (no cables)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="q-card" id="q4">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 04</div>
+      <div class="q-title">Describe the features and applications of Bluetooth and Zigbee.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="two-col">
+      <div class="col-box blue">
+        <h4>🔵 Bluetooth (IEEE 802.15.1)</h4>
+        <ul>
+          <li>Frequency: <strong>2.4 GHz ISM band</strong></li>
+          <li>Range: ~10–100 m</li>
+          <li>Speed: 1–3 Mbps (Classic), 2 Mbps (BLE)</li>
+          <li>Topology: Piconet (1 master + 7 active slaves)</li>
+          <li>Power: Low (especially BLE)</li>
+          <li>Protocol: FHSS (Frequency Hopping Spread Spectrum)</li>
+        </ul>
+        <p style="margin-top:8px;font-size:0.85rem;"><strong>Applications:</strong> Wireless headphones, keyboards, mice, smartwatches, hands-free car kits, health monitors (BLE), file transfer (Android Beam).</p>
+      </div>
+      <div class="col-box purple">
+        <h4>🟣 Zigbee (IEEE 802.15.4)</h4>
+        <ul>
+          <li>Frequency: <strong>2.4 GHz</strong> (global), 868/915 MHz</li>
+          <li>Range: 10–100 m (mesh extends further)</li>
+          <li>Speed: 250 kbps</li>
+          <li>Topology: Star, Tree, Mesh</li>
+          <li>Power: Ultra-low (battery years)</li>
+          <li>Latency: Very low (~15 ms)</li>
+        </ul>
+        <p style="margin-top:8px;font-size:0.85rem;"><strong>Applications:</strong> Smart home automation (lights, locks), industrial sensor networks, smart meters, building automation, agriculture monitoring, medical device monitoring.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Bluetooth</th><th>Zigbee</th></tr></thead>
+        <tbody>
+          <tr><td>Standard</td><td>IEEE 802.15.1</td><td>IEEE 802.15.4</td></tr>
+          <tr><td>Data Rate</td><td>1–3 Mbps</td><td>250 kbps</td></tr>
+          <tr><td>Range</td><td>10–100 m</td><td>10–100 m (mesh)</td></tr>
+          <tr><td>Nodes/Network</td><td>8 (piconet)</td><td>65,000+</td></tr>
+          <tr><td>Battery Life</td><td>Days–weeks (BLE: months)</td><td>Years</td></tr>
+          <tr><td>Best Use Case</td><td>Personal devices, audio</td><td>IoT sensor networks</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="q-card" id="q5">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 05</div>
+      <div class="q-title">Explain Packet Switching, and differentiate between Virtual Circuits and Datagram.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong>Packet Switching</strong> divides data into small units called <em>packets</em>. Each packet is independently routed through the network, possibly via different paths, and reassembled at the destination.</p>
+    <ul>
+      <li>No dedicated path — network resources shared dynamically</li>
+      <li>Efficient use of bandwidth (statistical multiplexing)</li>
+      <li>Resilient — packets re-route around failures</li>
+      <li>Used by: Internet (IP), X.25, Frame Relay</li>
+    </ul>
+    <h3>Virtual Circuit vs Datagram</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parameter</th><th>Virtual Circuit</th><th>Datagram</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Path</strong></td><td>Fixed logical path established before data transfer</td><td>Each packet routed independently</td></tr>
+          <tr><td><strong>Setup Phase</strong></td><td>Required (call setup)</td><td>Not required</td></tr>
+          <tr><td><strong>Addressing</strong></td><td>VC identifier (VCI) in each packet</td><td>Full destination address in each packet</td></tr>
+          <tr><td><strong>Order</strong></td><td>Packets arrive in order</td><td>May arrive out of order</td></tr>
+          <tr><td><strong>Reliability</strong></td><td>Network handles retransmission</td><td>End-to-end responsibility</td></tr>
+          <tr><td><strong>Failure</strong></td><td>Entire circuit fails if node fails</td><td>Packets re-route dynamically</td></tr>
+          <tr><td><strong>Example</strong></td><td>ATM, X.25, Frame Relay, MPLS</td><td>IP (Internet), UDP</td></tr>
+          <tr><td><strong>Overhead</strong></td><td>Low per packet (after setup)</td><td>Higher (full address each packet)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box green"><span class="icon">🔑</span><div><strong>Key Distinction:</strong> Virtual circuits offer predictable QoS; Datagrams offer flexibility and resilience — the internet uses datagram-based IP.</div></div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="q-card" id="q6">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 06</div>
+      <div class="q-title">Describe routing in the network layer and explain Shortest Path, Flooding, Distance Vector, and Link State routing.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong>Routing</strong> is the process of selecting the best path for data packets to travel from source to destination across interconnected networks. The Network Layer (Layer 3) is responsible for routing using routing algorithms.</p>
+
+    <h3>1 — Shortest Path Algorithm (Dijkstra's)</h3>
+    <p>Finds the minimum-cost path from a source node to all other nodes. Each router has a complete network topology map. Used in <strong>OSPF</strong>.</p>
+    <div class="info-box blue"><span class="icon">📐</span><div>Steps: Initialize source cost = 0, all others = ∞. Greedily select unvisited node with minimum tentative cost. Update neighbours. Repeat until all nodes settled.</div></div>
+
+    <h3>2 — Flooding</h3>
+    <p>Every incoming packet is sent out on <em>every outgoing link</em> except the one it arrived on. Guarantees packet delivery but causes massive traffic.</p>
+    <ul>
+      <li>Very robust — finds all possible paths</li>
+      <li>Used in: network discovery, military networks, Spanning Tree Protocol</li>
+      <li>Controlled by: hop count (TTL), sequence numbers to avoid loops</li>
+    </ul>
+
+    <h3>3 — Distance Vector Routing (Bellman-Ford)</h3>
+    <p>Each router maintains a table of best-known distance to every destination. Routers periodically share their entire table with <em>immediate neighbours</em>. Used in <strong>RIP</strong>.</p>
+    <ul>
+      <li>Simple to implement; no global topology knowledge</li>
+      <li>Suffers from <strong>count-to-infinity</strong> problem and slow convergence</li>
+      <li>Update formula: D(x,y) = min over v { cost(x,v) + D(v,y) }</li>
+    </ul>
+
+    <h3>4 — Link State Routing</h3>
+    <p>Each router discovers its neighbours (Hello packets), measures link costs, and <strong>floods the entire network</strong> with its Link State Advertisement (LSA). Each router builds a complete topology map and runs Dijkstra locally. Used in <strong>OSPF</strong> and <strong>IS-IS</strong>.</p>
+    <div class="two-col">
+      <div class="col-box adv"><h4>✅ Advantages</h4><ul><li>Fast convergence</li><li>No count-to-infinity</li><li>Loop-free routes</li></ul></div>
+      <div class="col-box dis"><h4>❌ Disadvantages</h4><ul><li>High memory/CPU usage</li><li>Large LSA flooding overhead</li><li>Complex to configure</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="q-card" id="q7">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 07</div>
+      <div class="q-title">Explain Congestion Control and discuss IP Addressing including CIDR and NAT.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <h3>Congestion Control</h3>
+    <p><strong>Congestion</strong> occurs when network traffic exceeds the capacity of routers/links, causing packet loss and delay. Congestion control techniques:</p>
+    <ul>
+      <li><strong>Leaky Bucket</strong> – Traffic shaped to constant output rate regardless of burst input.</li>
+      <li><strong>Token Bucket</strong> – Tokens accumulate; each packet requires a token. Allows controlled bursting.</li>
+      <li><strong>Choke Packets</strong> – Congested router sends signal to source to reduce rate.</li>
+      <li><strong>Random Early Detection (RED)</strong> – Proactively drops packets when queue fills to signal sources.</li>
+      <li><strong>TCP Congestion Control</strong> – Slow Start, AIMD (Additive Increase Multiplicative Decrease).</li>
+    </ul>
+
+    <h3>IP Addressing</h3>
+    <p>IPv4 uses 32-bit addresses (e.g., 192.168.1.1). Classes: A (0–127), B (128–191), C (192–223), D (Multicast), E (Research).</p>
+
+    <h3>CIDR — Classless Inter-Domain Routing</h3>
+    <p>Replaces classful addressing. Uses <strong>prefix notation</strong> (e.g., 192.168.1.0/24) where /24 indicates 24 bits of network prefix. Allows flexible subnet allocation and <strong>route aggregation (supernetting)</strong>, reducing routing table size.</p>
+    <div class="code-block"><span class="cmt">// CIDR Example</span>
+Block:  <span class="hl">192.168.0.0/22</span>
+Hosts:  2^(32-22) - 2 = <span class="acc">1022 usable hosts</span>
+Range:  192.168.0.1 – 192.168.3.254</div>
+
+    <h3>NAT — Network Address Translation</h3>
+    <p>Allows multiple private IP addresses to share a single public IP. The NAT router translates internal private IPs (10.x, 172.16.x, 192.168.x) to the public IP when packets leave the network.</p>
+    <ul>
+      <li><strong>Static NAT</strong> – 1:1 mapping (private ↔ public)</li>
+      <li><strong>Dynamic NAT</strong> – Pool of public IPs assigned dynamically</li>
+      <li><strong>PAT/NAPT</strong> – Many private IPs share one public IP via port numbers (most common)</li>
+    </ul>
+    <div class="info-box coral"><span class="icon">⚠️</span><div>NAT conserves IPv4 addresses but breaks end-to-end connectivity principle. IPv6's vast address space eliminates the need for NAT.</div></div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="q-card" id="q8">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 08</div>
+      <div class="q-title">Describe ICMP, ARP, RARP, DHCP, BOOTP — and compare IPv4 vs IPv6.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <h3>Key IP Layer Protocols</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Protocol</th><th>Full Name</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ICMP</strong></td><td>Internet Control Message Protocol</td><td>Error reporting and diagnostics (ping, traceroute, TTL exceeded, destination unreachable)</td></tr>
+          <tr><td><strong>ARP</strong></td><td>Address Resolution Protocol</td><td>Maps a known IP address → MAC address (broadcast query, reply cached in ARP table)</td></tr>
+          <tr><td><strong>RARP</strong></td><td>Reverse ARP</td><td>Maps a known MAC address → IP address (diskless workstations; superseded by DHCP)</td></tr>
+          <tr><td><strong>DHCP</strong></td><td>Dynamic Host Config Protocol</td><td>Automatically assigns IP, subnet mask, gateway, DNS to clients via DORA process (Discover→Offer→Request→ACK)</td></tr>
+          <tr><td><strong>BOOTP</strong></td><td>Bootstrap Protocol</td><td>Predecessor of DHCP; provides IP, gateway, boot file to diskless clients; static configuration only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>IPv4 vs IPv6 Comparison</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr></thead>
+        <tbody>
+          <tr><td>Address Size</td><td>32-bit</td><td>128-bit</td></tr>
+          <tr><td>Address Space</td><td>~4.3 billion</td><td>~3.4 × 10³⁸ addresses</td></tr>
+          <tr><td>Notation</td><td>Dotted decimal (192.168.1.1)</td><td>Hexadecimal colon (2001:db8::1)</td></tr>
+          <tr><td>Header Size</td><td>20–60 bytes (variable)</td><td>40 bytes (fixed)</td></tr>
+          <tr><td>NAT</td><td>Required due to shortage</td><td>Not needed</td></tr>
+          <tr><td>Security</td><td>Optional (IPSec)</td><td>Built-in IPSec support</td></tr>
+          <tr><td>Auto-config</td><td>DHCP needed</td><td>SLAAC (Stateless Address Autoconfiguration)</td></tr>
+          <tr><td>Broadcast</td><td>Yes</td><td>No (replaced by Multicast + Anycast)</td></tr>
+          <tr><td>Fragmentation</td><td>Routers and hosts</td><td>Source host only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="q-card" id="q9">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 09</div>
+      <div class="q-title">Explain the elements of transport layer protocols and describe the functions of the transport layer.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The <strong>Transport Layer (Layer 4)</strong> provides end-to-end communication services between processes on different hosts, independent of the underlying network.</p>
+    <h3>Key Functions</h3>
+    <ul>
+      <li><strong>Segmentation &amp; Reassembly</strong> – Divides application data into segments; reassembles at destination.</li>
+      <li><strong>Port Addressing</strong> – Uses port numbers (0–65535) to identify specific processes/applications.</li>
+      <li><strong>Connection Management</strong> – TCP uses 3-way handshake (SYN, SYN-ACK, ACK) to establish connections.</li>
+      <li><strong>Flow Control</strong> – Sliding window prevents sender from overwhelming receiver.</li>
+      <li><strong>Error Control</strong> – Detects/retransmits lost/corrupted segments (TCP only).</li>
+      <li><strong>Multiplexing / Demultiplexing</strong> – Multiple applications share the same network connection via distinct port numbers.</li>
+    </ul>
+    <h3>Elements of Transport Protocols</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Element</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Addressing</strong></td><td>Source &amp; destination port numbers identify processes</td></tr>
+          <tr><td><strong>Connection Establishment</strong></td><td>3-way handshake (TCP) or connectionless (UDP)</td></tr>
+          <tr><td><strong>Flow Control</strong></td><td>Window size negotiation to match sender/receiver speed</td></tr>
+          <tr><td><strong>Buffering</strong></td><td>Temporary storage to handle bursts and speed mismatch</td></tr>
+          <tr><td><strong>Multiplexing</strong></td><td>Multiple sessions over one IP using different ports</td></tr>
+          <tr><td><strong>Crash Recovery</strong></td><td>Retransmission on timeout, duplicate ACK detection</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card" id="q10">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 10</div>
+      <div class="q-title">Compare TCP and UDP in detail.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parameter</th><th>TCP</th><th>UDP</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Full Name</strong></td><td>Transmission Control Protocol</td><td>User Datagram Protocol</td></tr>
+          <tr><td><strong>Connection</strong></td><td>Connection-oriented (3-way handshake)</td><td>Connectionless</td></tr>
+          <tr><td><strong>Reliability</strong></td><td>Guaranteed delivery, ACKs, retransmission</td><td>No guarantee; best-effort</td></tr>
+          <tr><td><strong>Order</strong></td><td>Packets delivered in order</td><td>May arrive out of order</td></tr>
+          <tr><td><strong>Flow Control</strong></td><td>Yes (sliding window)</td><td>No</td></tr>
+          <tr><td><strong>Error Control</strong></td><td>Yes (checksum + retransmit)</td><td>Checksum only (no retransmit)</td></tr>
+          <tr><td><strong>Speed</strong></td><td>Slower (overhead of control)</td><td>Faster (minimal overhead)</td></tr>
+          <tr><td><strong>Header Size</strong></td><td>20–60 bytes</td><td>8 bytes (fixed)</td></tr>
+          <tr><td><strong>Congestion Ctrl</strong></td><td>Yes (slow start, AIMD)</td><td>No</td></tr>
+          <tr><td><strong>Use Cases</strong></td><td>HTTP, FTP, SMTP, SSH, Banking</td><td>DNS, DHCP, VoIP, Video streaming, Gaming</td></tr>
+          <tr><td><strong>Protocol No.</strong></td><td>6</td><td>17</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two-col">
+      <div class="col-box blue"><h4>TCP — Use When</h4><ul><li>Data accuracy critical</li><li>File downloads, emails</li><li>Web pages (HTTP/2, HTTP/3 uses QUIC+UDP but layer above)</li></ul></div>
+      <div class="col-box purple"><h4>UDP — Use When</h4><ul><li>Speed more important than accuracy</li><li>Real-time applications</li><li>Small transactions (DNS queries)</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card" id="q11">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 11</div>
+      <div class="q-title">Explain the working of Domain Name System and its importance in networking.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The <strong>Domain Name System (DNS)</strong> is a hierarchical, distributed naming system that translates human-readable domain names (e.g., <em>www.google.com</em>) into IP addresses (e.g., 142.250.80.46) that computers use to identify each other.</p>
+    <h3>DNS Hierarchy</h3>
+    <ul>
+      <li><strong>Root Servers (13)</strong> – Top of the hierarchy; know addresses of all TLD servers.</li>
+      <li><strong>TLD Servers</strong> – Manage top-level domains (.com, .org, .in, .edu).</li>
+      <li><strong>Authoritative Name Servers</strong> – Hold actual DNS records for specific domains.</li>
+      <li><strong>Recursive Resolver</strong> – ISP server that queries the hierarchy on behalf of the client.</li>
+    </ul>
+    <h3>Resolution Process</h3>
+    <ol>
+      <li>Browser checks local DNS cache.</li>
+      <li>If not found → query sent to Recursive Resolver (ISP).</li>
+      <li>Resolver queries Root Server → directed to TLD Server.</li>
+      <li>TLD Server → directs to Authoritative Name Server.</li>
+      <li>Authoritative server returns IP address → cached at each level (TTL).</li>
+    </ol>
+    <h3>DNS Record Types</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Record</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Domain → IPv4 address</td></tr>
+          <tr><td><strong>AAAA</strong></td><td>Domain → IPv6 address</td></tr>
+          <tr><td><strong>MX</strong></td><td>Mail exchange server</td></tr>
+          <tr><td><strong>CNAME</strong></td><td>Alias for another domain</td></tr>
+          <tr><td><strong>NS</strong></td><td>Authoritative nameserver</td></tr>
+          <tr><td><strong>PTR</strong></td><td>Reverse lookup (IP → name)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box green"><span class="icon">🌐</span><div>DNS is essential because it makes the internet <strong>human-usable</strong>. Without DNS, users would need to memorise IP addresses for every website. It also enables load balancing, CDN routing, and email delivery.</div></div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card" id="q12">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 12</div>
+      <div class="q-title">Explain HTTP and the concept of World Wide Web.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <h3>World Wide Web (WWW)</h3>
+    <p>The <strong>WWW</strong> is an information system of interlinked hypertext documents accessible via the internet. Invented by Tim Berners-Lee in 1989 at CERN. Built on three technologies: <em>HTML</em> (content), <em>URL</em> (addressing), and <em>HTTP</em> (transfer protocol).</p>
+
+    <h3>HTTP — HyperText Transfer Protocol</h3>
+    <p>An <strong>application-layer</strong> protocol for transmitting hypermedia documents. Follows a <em>request-response</em> model between client (browser) and server. Runs over TCP (port 80 for HTTP, port 443 for HTTPS).</p>
+    <div class="code-block"><span class="cmt">// HTTP Request → Response</span>
+Client:  <span class="hl">GET /index.html HTTP/1.1</span>
+         Host: www.example.com
+
+Server:  <span class="acc">HTTP/1.1 200 OK</span>
+         Content-Type: text/html
+         &lt;html&gt;...&lt;/html&gt;</div>
+    <h3>HTTP Methods</h3>
+    <ul>
+      <li><strong>GET</strong> – Retrieve resource (read-only, cached)</li>
+      <li><strong>POST</strong> – Submit data (form, login)</li>
+      <li><strong>PUT</strong> – Update/create resource</li>
+      <li><strong>DELETE</strong> – Remove resource</li>
+      <li><strong>HEAD</strong> – Headers only, no body</li>
+    </ul>
+    <h3>HTTP Versions</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Version</th><th>Key Feature</th></tr></thead>
+        <tbody>
+          <tr><td>HTTP/1.0</td><td>New TCP connection per request</td></tr>
+          <tr><td>HTTP/1.1</td><td>Persistent connections, pipelining</td></tr>
+          <tr><td>HTTP/2</td><td>Multiplexing, header compression, server push</td></tr>
+          <tr><td>HTTP/3</td><td>QUIC (UDP-based), lower latency, built-in TLS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="q-card" id="q13">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 13</div>
+      <div class="q-title">Discuss Firewall and explain the importance of Network Security.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <h3>Firewall</h3>
+    <p>A <strong>Firewall</strong> is a network security device (hardware or software) that monitors and controls incoming/outgoing network traffic based on predefined security rules. It acts as a barrier between trusted internal networks and untrusted external networks.</p>
+    <h3>Types of Firewalls</h3>
+    <ul>
+      <li><strong>Packet Filtering Firewall</strong> – Examines IP/TCP headers (source/dest IP, port, protocol). Stateless. Fast but limited.</li>
+      <li><strong>Stateful Inspection Firewall</strong> – Tracks connection state (SYN, ESTABLISHED). More intelligent than packet filtering.</li>
+      <li><strong>Application Gateway (Proxy Firewall)</strong> – Operates at Layer 7; understands application protocols (HTTP, FTP). Deep inspection.</li>
+      <li><strong>Next-Generation Firewall (NGFW)</strong> – Combines stateful inspection + DPI + IPS + SSL inspection + application awareness.</li>
+    </ul>
+    <div class="info-box blue"><span class="icon">🛡️</span><div>A firewall uses <strong>ACLs (Access Control Lists)</strong> to permit/deny traffic based on rules like: DENY TCP any any port 23 (block Telnet).</div></div>
+
+    <h3>Importance of Network Security</h3>
+    <ul>
+      <li><strong>Confidentiality</strong> – Protect sensitive data from eavesdropping (encryption: TLS, AES).</li>
+      <li><strong>Integrity</strong> – Ensure data is not tampered in transit (hashing: SHA-256, HMAC).</li>
+      <li><strong>Availability</strong> – Protect against DoS/DDoS attacks; ensure services remain accessible.</li>
+      <li><strong>Authentication</strong> – Verify identity (passwords, certificates, MFA).</li>
+      <li><strong>Non-repudiation</strong> – Digital signatures ensure sender cannot deny sending data.</li>
+    </ul>
+    <div class="info-box coral"><span class="icon">⚠️</span><div>Common threats: Malware, Phishing, Man-in-the-Middle, SQL Injection, Ransomware, DDoS attacks. Mitigation: firewalls, IDS/IPS, VPN, WAF, regular patching.</div></div>
+  </div>
+</div>
+
+<!-- ── NUMERICAL SECTION ── -->
+<div class="section-divider">
+  <div class="sd-line"></div>
+  <div class="sd-dot"></div>
+  <div class="sd-label">Numerical Problems</div>
+  <div class="sd-dot"></div>
+  <div class="sd-line"></div>
+</div>
+
+<!-- Q14 -->
+<div class="q-card" id="q14">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 14</div>
+      <div class="q-title">Given IP address 192.168.10.0/26 — find number of hosts, network address, and broadcast address.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="info-box amber"><span class="icon">📌</span><div>Given: IP = <strong>192.168.10.0/26</strong> &nbsp;|&nbsp; Prefix length = 26</div></div>
+    <h3>Step-by-Step Solution</h3>
+    <div class="code-block"><span class="cmt">// Step 1: Find host bits</span>
+Host bits = 32 - 26 = <span class="hl">6 bits</span>
+
+<span class="cmt">// Step 2: Total addresses</span>
+Total = 2^6 = <span class="hl">64 addresses</span>
+
+<span class="cmt">// Step 3: Usable hosts</span>
+Usable Hosts = 64 - 2 = <span class="acc">62 hosts</span>
+(subtract Network address + Broadcast address)
+
+<span class="cmt">// Step 4: Subnet Mask</span>
+/26 → 11111111.11111111.11111111.<span class="op">11000000</span>
+Subnet Mask = <span class="hl">255.255.255.192</span>
+
+<span class="cmt">// Step 5: Network Address (all host bits = 0)</span>
+Network Address = <span class="hl">192.168.10.0</span>
+
+<span class="cmt">// Step 6: Broadcast Address (all host bits = 1)</span>
+Broadcast = <span class="hl">192.168.10.63</span>
+
+<span class="cmt">// Step 7: Valid Host Range</span>
+First Host = 192.168.10.1
+Last Host  = 192.168.10.62</div>
+
+    <div class="three-col">
+      <div class="stat-box"><div class="stat-val" style="color:var(--blue)">62</div><div class="stat-lab">Usable Hosts</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--green)">192.168.10.0</div><div class="stat-lab">Network Address</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--coral)">192.168.10.63</div><div class="stat-lab">Broadcast Address</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card" id="q15">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 15</div>
+      <div class="q-title">Calculate the efficiency of Ethernet: frame = 1000 bits, bandwidth = 10 Mbps, propagation delay = 25 μs.</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="info-box blue"><span class="icon">📌</span><div>Frame size (L) = 1000 bits &nbsp;|&nbsp; Bandwidth (B) = 10 Mbps = 10×10⁶ bps &nbsp;|&nbsp; Propagation delay (Tₚ) = 25 μs = 25×10⁻⁶ s</div></div>
+    <div class="code-block"><span class="cmt">// Step 1: Transmission Time (Tt)</span>
+Tt = L / B
+Tt = 1000 / (10 × 10⁶)
+Tt = <span class="hl">100 × 10⁻⁶ s = 100 μs</span>
+
+<span class="cmt">// Step 2: Parameter 'a' (ratio of propagation to transmission)</span>
+a = Tₚ / Tt
+a = 25 μs / 100 μs
+a = <span class="hl">0.25</span>
+
+<span class="cmt">// Step 3: Efficiency of CSMA/CD (Ethernet)</span>
+For CSMA/CD:
+η = 1 / (1 + 2a)   [for non-persistent CSMA/CD]
+
+η = 1 / (1 + 2 × 0.25)
+η = 1 / (1 + 0.5)
+η = 1 / 1.5
+η = <span class="acc">0.6667</span>
+
+<span class="cmt">// Alternatively: Simple model</span>
+η = Tt / (Tt + 2Tₚ)
+η = 100 / (100 + 50)
+η = 100 / 150 = <span class="hl">0.6667</span></div>
+
+    <div class="result-banner">
+      <span class="rb-icon">✅</span>
+      <div>Ethernet Efficiency = <strong>66.67%</strong> &nbsp;|&nbsp; 33.33% overhead due to propagation delay and collisions</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="q-card" id="q16">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 16</div>
+      <div class="q-title">Using Dijkstra's algorithm, find the shortest path from A to D. (A–B=2, A–C=5, B–C=1, B–D=4, C–D=2)</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="net-diagram">
+      <span class="node">A</span>
+      <span class="edge">—2—</span>
+      <span class="node">B</span>
+      <span class="edge">—4—</span>
+      <span class="node">D</span>
+      &nbsp;&nbsp;&nbsp;
+      <span class="node">A</span>
+      <span class="edge">—5—</span>
+      <span class="node">C</span>
+      <span class="edge">—2—</span>
+      <span class="node">D</span>
+      <br>
+      <span style="color:var(--muted);font-size:0.78rem">B—C = 1 &nbsp;(so A→B→C = 3, &nbsp;A→B→C→D = 5)</span>
+    </div>
+
+    <div class="code-block"><span class="cmt">// Dijkstra's Algorithm — Initialization</span>
+dist[A]=0, dist[B]=∞, dist[C]=∞, dist[D]=∞
+visited = {}
+
+<span class="hl">Iteration 1:</span> Pick unvisited node with min dist → <span class="acc">A (dist=0)</span>
+  visited = {A}
+  Update neighbours of A:
+    B: dist[B] = min(∞, 0+2) = <span class="hl">2</span>  (via A)
+    C: dist[C] = min(∞, 0+5) = <span class="hl">5</span>  (via A)
+
+<span class="hl">Iteration 2:</span> Pick min unvisited → <span class="acc">B (dist=2)</span>
+  visited = {A, B}
+  Update neighbours of B:
+    C: dist[C] = min(5, 2+1) = <span class="hl">3</span>  (via A→B)  ✓ updated!
+    D: dist[D] = min(∞, 2+4) = <span class="hl">6</span>  (via A→B)
+
+<span class="hl">Iteration 3:</span> Pick min unvisited → <span class="acc">C (dist=3)</span>
+  visited = {A, B, C}
+  Update neighbours of C:
+    D: dist[D] = min(6, 3+2) = <span class="hl">5</span>  (via A→B→C) ✓ updated!
+
+<span class="hl">Iteration 4:</span> Pick min unvisited → <span class="acc">D (dist=5)</span>
+  visited = {A, B, C, D} ✓ Done!</div>
+
+    <h3>Final Distance Table</h3>
+    <div class="table-wrap">
+      <table class="routing-table">
+        <thead><tr><th>Node</th><th>Shortest Distance from A</th><th>Via Path</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>0</td><td>— (source)</td></tr>
+          <tr><td>B</td><td>2</td><td>A → B</td></tr>
+          <tr><td>C</td><td>3</td><td>A → B → C</td></tr>
+          <tr><td>D</td><td>5</td><td>A → B → C → D</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="result-banner">
+      <span class="rb-icon">🏆</span>
+      <div>Shortest Path: <strong>A → B → C → D</strong> &nbsp;|&nbsp; Total cost = <strong>2 + 1 + 2 = 5</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="q-card" id="q17">
+  <div class="q-header">
+    <div class="q-accent"></div>
+    <div class="q-meta">
+      <div class="q-num">QUESTION 17</div>
+      <div class="q-title">Use Distance Vector Routing to find the shortest path from A to D. (Same network as Q16)</div>
+    </div>
+  </div>
+  <div class="q-body">
+    <div class="info-box purple"><span class="icon">📌</span><div>Network: A–B=2, A–C=5, B–C=1, B–D=4, C–D=2 &nbsp;|&nbsp; Algorithm: Bellman-Ford (Distance Vector)</div></div>
+
+    <div class="code-block"><span class="cmt">// Initial Routing Tables (each node only knows direct neighbours)</span>
+
+<span class="hl">Node A knows:</span>  A→A=0, A→B=2, A→C=5, A→D=∞
+<span class="hl">Node B knows:</span>  B→A=2, B→B=0, B→C=1, B→D=4
+<span class="hl">Node C knows:</span>  C→A=5, C→B=1, C→C=0, C→D=2
+<span class="hl">Node D knows:</span>  D→B=4, D→C=2, D→D=0
+
+<span class="cmt">// ─── ITERATION 1: Each node shares table with neighbours ───</span>
+
+<span class="hl">A updates using B's table:</span>
+  A→D via B = dist(A→B) + dist(B→D) = 2+4 = <span class="acc">6</span>
+  A→C via B = 2+1 = 3 &lt; 5 → update A→C = <span class="acc">3</span>
+
+<span class="hl">A updates using C's table:</span>
+  A→D via C = dist(A→C) + dist(C→D) = 5+2 = 7 (worse than 6)
+
+<span class="hl">B updates using A's table:</span>  No improvement
+
+<span class="hl">B updates using C's table:</span>
+  B→A via C = 1+5 = 6 (worse than 2)
+  B→D via C = 1+2 = 3 &lt; 4 → update B→D = <span class="acc">3</span>
+
+<span class="hl">C updates using B's table:</span>
+  C→A via B = 1+2 = 3 &lt; 5 → update C→A = <span class="acc">3</span>
+  C→D via B = 1+4 = 5 (worse than 2)
+
+<span class="cmt">// ─── ITERATION 2: Share updated tables ───</span>
+
+<span class="hl">A updates using B's new table (B→D now = 3):</span>
+  A→D via B = 2+3 = <span class="acc">5</span>  ✓ updated! (was 6)
+
+<span class="hl">A updates using C's table:</span>
+  A→D via C = 3+2 = 5 (same as via B, OK)
+
+<span class="cmt">// ─── ITERATION 3: No changes → Convergence! ───</span></div>
+
+    <h3>Final Distance Vector Table at Node A</h3>
+    <div class="table-wrap">
+      <table class="routing-table">
+        <thead><tr><th>Destination</th><th>Cost</th><th>Next Hop</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>0</td><td>— (self)</td></tr>
+          <tr><td>B</td><td>2</td><td>B</td></tr>
+          <tr><td>C</td><td>3</td><td>B (via B→C)</td></tr>
+          <tr><td>D</td><td>5</td><td>B (via B→C→D)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="result-banner">
+      <span class="rb-icon">✅</span>
+      <div>Shortest Path A → D = <strong>A → B → C → D</strong> &nbsp;|&nbsp; Cost = <strong>5</strong> &nbsp;(converged after 2 iterations)</div>
+    </div>
+    <div class="info-box coral" style="margin-top:12px"><span class="icon">🔁</span><div><strong>DV vs Dijkstra:</strong> Both yield the same answer (cost = 5, path A→B→C→D). Dijkstra computes globally in one pass; Distance Vector converges iteratively through neighbour exchanges — slower but requires only local knowledge.</div></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  COMPUTER NETWORKS &nbsp;·&nbsp; <span>ASSIGNMENT II</span> &nbsp;·&nbsp; ALL 17 QUESTIONS SOLVED
+</footer>
+
+</body>
+</html>
